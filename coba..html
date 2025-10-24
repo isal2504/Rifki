@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Girlfriend Day 💌</title>
+  <style>
+    :root {
+      --pink: #e75480;
+      --light-pink: #ffd6e8;
+      --soft-bg: #fff9f5;
+      --paper: #fffdf7;
+      --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, #ffe5ee, #ffd4e0, #ffe0ec);
+      font-family: 'Georgia', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 1s ease;
+    }
+
+    /* === Amplop === */
+    .amplop-container {
+      position: relative;
+      width: 200px;
+      height: 140px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      animation: goyang 2s infinite ease-in-out;
+      z-index: 5;
+    }
+
+    .amplop-container:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes goyang {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .amplop {
+      width: 100%;
+      height: 100%;
+      background: var(--pink);
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transform-origin: center;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, #ff9aba, var(--pink));
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top;
+      transition: transform 0.8s ease-in-out;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+
+    .amplop.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .heart {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      background: red;
+      clip-path: polygon(50% 0%, 61% 14%, 78% 14%, 100% 37%, 100% 64%, 50% 100%, 0 64%, 0 37%, 22% 14%, 39% 14%);
+      transition: transform 0.3s ease;
+    }
+
+    .amplop-container:active .heart {
+      transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    /* === Surat === */
+    .surat {
+      display: none;
+      background: var(--paper);
+      border: 2px dashed var(--pink);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px var(--shadow);
+      padding: 30px 25px;
+      width: min(90%, 550px);
+      position: relative;
+      opacity: 0;
+      transform: translateY(100px) scale(0.9);
+      background-image: radial-gradient(circle at bottom right, rgba(255, 192, 203, 0.2), transparent 70%);
+      backdrop-filter: blur(3px);
+      z-index: 2;
+    }
+
+    .surat.show {
+      display: block;
+      animation: muncul 1.3s ease-out forwards;
+    }
+
+    @keyframes muncul {
+      0% { opacity: 0; transform: translateY(100px) scale(0.8); }
+      60% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--pink);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      text-decoration: underline wavy var(--pink);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .foto {
+      display: block;
+      margin: 10px auto 20px;
+      width: clamp(120px, 45%, 200px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 4px solid var(--pink);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      object-fit: cover;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .foto:hover {
+      transform: scale(1.05) rotate(2deg);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .surat p {
+      line-height: 1.7;
+      font-size: clamp(14px, 2.5vw, 16px);
+      color: #333;
+      text-indent: 18px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+
+    /* Tombol footer */
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tombol-footer {
+      background: linear-gradient(135deg, var(--pink), #ff9aba);
+      color: white;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 35px;
+      box-shadow: 0 5px 15px rgba(231,84,128,0.3);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    .tombol-footer:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(231,84,128,0.5);
+    }
+
+    /* Responsif tambahan */
+    @media (max-width: 480px) {
+      .amplop-container { width: 150px; height: 100px; }
+      .surat { padding: 20px 15px; }
+      h1 { font-size: 1.4rem; }
+      .tombol-footer { font-size: 13px; padding: 8px 25px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Amplop -->
+  <div class="amplop-container" id="amplop">
+    <div class="amplop">
+      <div class="flap"></div>
+      <div class="heart"></div>
+    </div>
+  </div>
+
+  <!-- Surat -->
+  <div class="surat" id="surat">
+    <h1>Kiw Kiw Cantik 💖</h1>
+    <img src="WhatsApp Image 2025-10-20 at 19.06.31.jpeg" alt="Foto kamu" class="foto">
+
+    <p id="paragraf1"></p>
+    <p id="paragraf2"></p>
+    <p id="paragraf3"></p>
+    <p id="paragraf4"></p>
+
+    <div class="footer">
+      <a href="bunga.html" class="tombol-footer">💐 Bunga</a>
+      <a href="3.html" class="tombol-footer">Galeria</a>
+    </div>
+  </div>
+
+  <audio id="bgm" loop>
+    <source src="SnapTik.Net_7422806148627107114.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const texts = [
+      "Dan yapp... di bagian ini bingung juga mau isi apa. Tapi yang jelas, harus diisi biar kelihatan niat, ya kan? 😅",
+      "Kamu pernah bilang suka salting kalau dibilang ‘Cantik’ sama anak kecil. Kiw Kiw Cantik~ Hehe. Ya wajar, soalnya emang cantik, ya nggak? 😆",
+      "Ngomongin game deh, nggak nyangka sih, dari jamet Roblox bisa jadi pro player Mobile Legends, tapi... pro-nya Nana yaa~ 😜",
+      "Pokoknya makasih banget udah selalu ngingetin, terutama pas aku sakit. Maaf juga kalau ada kata yang nyeletit ke hati, ya Cantik 💗"
+    ];
+
+    async function typeWriter(id, text, speed = 45) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      for (let i = 0; i <= text.length; i++) {
+        el.innerHTML = text.substring(0, i) + '<span class="cursor">|</span>';
+        await new Promise(res => setTimeout(res, speed));
+      }
+      el.innerHTML = text;
+    }
+
+    async function startTyping() {
+      for (let i = 0; i < texts.length; i++) {
+        await typeWriter('paragraf' + (i + 1), texts[i]);
+      }
+    }
+
+    const amplop = document.getElementById('amplop');
+    const surat = document.getElementById('surat');
+    const audio = document.getElementById('bgm');
+
+    function fadeInAudio() {
+      audio.volume = 0;
+      audio.play().catch(() => console.log("Autoplay dicegah"));
+      let vol = 0;
+      const fade = setInterval(() => {
+        if (vol < 1) {
+          vol += 0.02;
+          audio.volume = vol;
+        } else {
+          clearInterval(fade);
+        }
+      }, 100);
+    }
+
+    amplop.addEventListener('click', () => {
+      fadeInAudio();
+      amplop.classList.add('open');
+      setTimeout(() => {
+        amplop.style.opacity = '0';
+        amplop.style.transform = 'scale(0.7) translateY(-50px)';
+      }, 1000);
+      setTimeout(() => {
+        amplop.style.display = 'none';
+        surat.classList.add('show');
+        startTyping();
+      }, 1600);
+    });
+  </script>
+</body>
+</html>

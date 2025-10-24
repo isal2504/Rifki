@@ -1,0 +1,221 @@
+<!--
+🌸 SHIFA Glowing Intro — Responsive Pink Estetik + Audio Button
+-->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S H I F A</title>
+  <style>
+    :root {
+      --bg1: #2b0014;
+      --bg2: #4d0028;
+      --accent: #ffe6f2;
+      --glow: #ff66b2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(1.05); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .container {
+      text-align: center;
+      color: var(--accent);
+      position: relative;
+      padding: 40px 20px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Foto melingkar dengan efek glow */
+    .foto {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 35px rgba(255,105,180,0.6);
+      margin-bottom: 25px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .glow-text {
+      font-size: 70px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: var(--accent);
+      text-shadow:
+        0 0 10px var(--glow),
+        0 0 25px var(--glow),
+        0 0 50px var(--glow);
+      animation: flicker 3s infinite ease-in-out;
+      margin-bottom: 30px;
+      word-wrap: break-word;
+    }
+
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+        text-shadow:
+          0 0 10px var(--glow),
+          0 0 25px var(--glow),
+          0 0 50px var(--glow);
+      }
+      20%, 24%, 55% {
+        opacity: 0.6;
+        text-shadow: none;
+      }
+    }
+
+    /* Tombol glowing */
+    .btn {
+      display: inline-block;
+      padding: 12px 35px;
+      border-radius: 30px;
+      border: none;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ff66b2, #ff85c1);
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 0 15px rgba(255,105,180,0.7);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255,105,180,0.9);
+    }
+
+    /* Tombol Audio */
+    .audio-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid var(--glow);
+      color: var(--accent);
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 15px rgba(255,105,180,0.4);
+      transition: all 0.3s ease;
+      font-size: 20px;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255,105,180,0.8);
+    }
+
+    /* Efek bubble lembut */
+    .bubbles {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .bubbles span {
+      position: absolute;
+      display: block;
+      width: 20px; height: 20px;
+      background: rgba(255,182,193,0.2);
+      animation: bubble 15s linear infinite;
+      bottom: -50px;
+      border-radius: 50%;
+    }
+
+    @keyframes bubble {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Variasi bubble */
+    .bubbles span:nth-child(1) { left: 10%; animation-delay: 0s; width:15px; height:15px; }
+    .bubbles span:nth-child(2) { left: 25%; animation-delay: 2s; width:25px; height:25px; }
+    .bubbles span:nth-child(3) { left: 40%; animation-delay: 4s; }
+    .bubbles span:nth-child(4) { left: 60%; animation-delay: 1s; }
+    .bubbles span:nth-child(5) { left: 75%; animation-delay: 3s; width:10px; height:10px; }
+    .bubbles span:nth-child(6) { left: 90%; animation-delay: 5s; width:18px; height:18px; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .foto { width: 130px; height: 130px; margin-bottom: 20px; }
+      .glow-text { font-size: 45px; letter-spacing: 6px; margin-bottom: 25px; }
+      .btn { padding: 10px 25px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik Latar -->
+  <audio id="bg-audio" loop hidden>
+    <source src="SnapTik.Net_7447692098666630408.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="bubbles">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <img src="WhatsApp Image 2025-10-21 at 09.28.16.jpeg" alt="Foto kamu" class="foto" />
+    <div class="glow-text">S H I F A</div>
+    <a href="coba..html" class="btn">Selanjutnya 💗</a>
+  </div>
+
+  <!-- Tombol Audio -->
+  <div class="audio-btn" id="audio-toggle">🔇</div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const btn = document.getElementById('audio-toggle');
+    let isPlaying = false;
+
+    btn.addEventListener('click', () => {
+      if (isPlaying) {
+        audio.pause();
+        btn.textContent = "🔇";
+      } else {
+        audio.play();
+        btn.textContent = "🎵";
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Autoplay setelah klik pertama di layar (untuk mobile)
+    document.body.addEventListener('click', () => {
+      if (!isPlaying) {
+        audio.play();
+        btn.textContent = "🎵";
+        isPlaying = true;
+      }
+    }, { once: true });
+  </script>
+</body>
+</html>
